@@ -10,6 +10,11 @@ export class EmprestimoService {
     private readonly livroRepository = new LivroRepository(),
     private readonly clienteRepository = new ClienteRepository()
   ) {}
+  
+  /**
+ * Serviço responsável pelas regras de negócio de empréstimos e devoluções,
+ * garantindo validação de estoque e integridade transacional no PostgreSQL.
+ */
 
   /**
    * Realiza um empréstimo validando existência de livro/cliente e disponibilidade.
