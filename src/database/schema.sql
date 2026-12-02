@@ -1,5 +1,11 @@
 -- Schema do banco de dados BookStore Manager CLI (PostgreSQL)
 
+-- ============================================================================
+-- Schema Relacional - BookStore Manager CLI
+-- Define tabelas, chaves primárias, chaves estrangeiras (ON DELETE RESTRICT)
+-- e restrições de integridade (UNIQUE e CHECK).
+-- ============================================================================
+
 CREATE TABLE IF NOT EXISTS autores (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(150) NOT NULL,
