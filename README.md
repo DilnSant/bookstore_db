@@ -163,6 +163,14 @@ Conexão estabelecida com sucesso!
 0 - Encerrar aplicação
 Escolha uma opção:
 ```
+## Regras de Negócio e Validações
+
+O sistema implementa validações na camada de serviço e restrições no banco de dados para garantir a integridade dos registros:
+
+- **Autores:** Não é permitido remover um autor que possua livros vinculados (`ON DELETE RESTRICT`).
+- **Livros:** O cadastro exige um `autor_id` válido e impede quantidades negativas de exemplares.
+- **Clientes:** O campo `email` é único (`UNIQUE`), bloqueando cadastros duplicados.
+- **Empréstimos e Devoluções:** Um empréstimo só é concluído se houver exemplares disponíveis (`quantidade_disponivel > 0`), decrementando o estoque na mesma transação e restaurando-o na devolução.
 
 Fluxo típico de uso:
 1. Acesse **1 - Autores** e cadastre um autor (ex.: *Machado de Assis*, *Brasileira*).
